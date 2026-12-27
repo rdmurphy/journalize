@@ -40,5 +40,10 @@ export default function intcomma(val) {
   // if `convertedVal` is not a number, don't waste time converting it
   if (!_isFinite(convertedVal)) return val.toString();
 
+  // Numeric conversion drops explicit fractional digits such as the zero in "1000.0".
+  if (typeof val === 'string' && /^-?(?:0|[1-9]\d*)\.\d+$/.test(val)) {
+    return numberWithCommas(val);
+  }
+
   return numberWithCommas(convertedVal);
 }

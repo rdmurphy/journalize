@@ -64,6 +64,15 @@ it('should successfully add commas to numbers', () => {
   });
 });
 
+it('should preserve fractional digits supplied as a decimal string', () => {
+  assert.is(intcomma((1000).toFixed(1)), '1,000.0');
+  assert.is(intcomma('-1234.500'), '-1,234.500');
+  assert.is(intcomma('0.00000010'), '0.00000010');
+  assert.is(intcomma(1000.0), '1,000');
+  assert.is(intcomma('001234.5'), '1,234.5');
+  assert.is(intcomma('1.5e3'), '1,500');
+});
+
 it('should return empty string when input is `undefined`', () => {
   assert.is(intcomma(undefined), '');
 });
